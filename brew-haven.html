@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew Haven</title>
+    <style>
+    /* Step 1: Default website rule (Universal Selector) */
+        * {
+            color: black;
+        } /* all text will be black */
+
+    /* Step 2: General styling for all promos (Type Selector) */
+        p {
+            color: brown;
+        } /* the text inside all p tags will be brown, which includes the "Today Only:
+        Buy 1 Take 1 Coffee!", overriding the declaration of the black color in the first 
+        step since type selectors are ahead of universal selectors in the hierarchy */
+
+    /* Step 3: Highlighted promos (Class Selector) */
+        .highlight {
+            color: green;
+        } /* the text/s with the highlight class, including, "Today Only: Buy 1 Take 1 
+        Coffee!", will be green since class selectors are ahead of type selectors in 
+        the hierarchy. It then overrides the brown color from the second step */
+
+    /* Step 4: VIP Promo Banner (CEO request) (ID Selector) */
+       #promo {
+             color: red;
+        } /* the text/s with the ID "promo" in addition to the highlight class, which 
+        again includes "Today Only: Buy 1 Take 1 Coffee!" will be red and will
+        override the green color from the third step since ID selectors are ahead of 
+        class selectors in the order of importance */
+
+    </style>
+</head>
+<body>
+    <h1>Brew Haven</h1>
+    
+    <p id="promo" class="highlight" style = "size: 24px; color: purple !important; color: orange">Today Only: Buy 1 Take 1 Coffee!</p>
+    <p id="promo" class="highlight">Only available at 9AM - 10PM.</p>
+    <p class = "highlight">Visit our store!</p>
+    <p>Buy now!</p>
+    <!-- Step 5: (Marketing Team Decision) (Inline Style) -->
+    <!-- Since the marketing team decides they want the text to be orange, the only
+     way to override those other colors is stating the specific color inline. The inline
+     style is typically the highest in the hierarchy/order of importance. The text "Tday 
+     Only: Buy 1 Take 1 Coffee!" will then be showed with an orange color. -->
+
+    <!-- Step 6: (Lead Designer Final Decision) (!important) -->
+    <!-- No matter what the hierarchy though, when stating "!important", it will
+     override any other declarations and give it the highest priority. Even though 
+     the last function called is typically what will show when the property is doubled 
+     because of the CSS cascade rule, the color is still purple because of the "!important". 
+     This would work the same even with those that are lower in the order of importance, 
+     as long as there is "!important" stated.-->
+</body> 
+</html>
